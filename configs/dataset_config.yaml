@@ -1,0 +1,28 @@
+# Qwen3 파인튜닝 데이터셋 설정
+
+datasets:
+  # HuggingFace 데이터셋
+  - name: "korean_openorca"
+    source: "huggingface"
+    repo_id: "kyujinpy/KOR-OpenOrca-Platypus"
+    split: "train"
+    enabled: true
+
+  # 추가 데이터셋은 여기에 설정
+  # - name: "custom_dataset"
+  #   source: "local"
+  #   path: "data/custom/"
+  #   format: "jsonl"
+  #   enabled: true
+
+output:
+  format: "chatml"  # chatml | alpaca | sharegpt
+  path: "output/"
+  train_ratio: 0.9
+  seed: 42
+
+filtering:
+  min_length: 10          # 최소 문자 수
+  max_length: 4096        # 최대 문자 수
+  remove_duplicates: true
+  language: "ko"          # ko | en | mixed
